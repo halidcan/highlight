@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defect-Aware Fatigue Life Framework for Corroded Mooring Chains Integrating Cyclic Plasticity and Crack Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;700&family=Playfair+Display&family=Caudex:wght@400;700&family=Josefin+Sans:wght@300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../index.html">HighLight</a>
+    <nav><ul><li><a href="../../../index.html">About</a></li><li><a href="../../../data-and-codes.html" aria-current=page>Data and Codes</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<article class="post wrap-narrow">
+<h1>Defect-Aware Fatigue Life Framework for Corroded Mooring Chains Integrating Cyclic Plasticity and Crack Growth</h1>
+<p class="meta">Halid Can YILDIRIM · Nov 9, 2025 · 3 min read</p>
+<p><em>A multistage computational methodology combining the local strain-life approach with fracture mechanics for fatigue life prediction in notched components.</em></p>
+<h2>Overview</h2>
+<p>This repository presents a comprehensive defect-aware fatigue life prediction framework that integrates short-crack initiation and long-crack propagation phases for corroded mooring chains. The methodology addresses microstructural defects, stress concentrations, and material heterogeneity across different zones, offering a physics-based approach to enhance structural integrity assessments of offshore components.</p>
+<p>By combining local strain-life methods with fracture mechanics, this framework accurately predicts total fatigue life (Nf = Ni + Np) while accounting for notch root plasticity, mean stress effects, and microstructural short crack growth. The integration of Newman-Raju and Aursand geometry factors enables precise stress intensity calculations for complex chain geometries.</p>
+<h2>Key Challenges Addressed</h2>
+<ul><li><strong>Material heterogeneity:</strong> Different material zones (base material, HAZ, weld material) with varying fatigue properties.</li><li><strong>Short-long crack transition:</strong> Seamless integration of initiation and propagation phases at threshold crack sizes.</li><li><strong>Complex geometry:</strong> Accurate stress intensity factors for curved round bars and chain-link crown geometries.</li><li><strong>Experimental validation:</strong> Comprehensive comparison with mooring chain fatigue test data.</li></ul>
+<h2>Key Features</h2>
+<ul><li><strong>Multistage Fatigue Modelling:</strong> Combines local strain-life approach (SWT parameter) with Paris law propagation.</li><li><strong>Microstructure-Sensitive Initiation:</strong> Accounts for material property evolution across different zones.</li><li><strong>Advanced Geometry Factors:</strong> Incorporates both Newman-Raju and Aursand models for stress intensity calculations.</li><li><strong>Experimental Data Integration:</strong> Automated visualisation and comparison with extensive fatigue test datasets.</li><li><strong>Mean Stress Correction:</strong> Walker correction for stress ratio effects on crack propagation.</li></ul>
+<h2>Material Zones Considered</h2>
+<p>The framework accounts for material property variations across different zones:</p>
+<ul><li><strong>Base Material (R4 Steel):</strong> High-strength mooring chain steel with calibrated fatigue properties</li><li><strong>Heat-Affected Zone (HAZ):</strong> Region with modified microstructure from welding processes</li><li><strong>Weld Material:</strong> Filler metal with distinct cyclic stress-strain behaviour</li><li><strong>Corroded Regions:</strong> Areas with reduced effective cross-section and stress concentrations</li></ul>
+<h2>Repository Structure</h2>
+<ul><li><code>/shot_long_crack.py</code>: Main fatigue life prediction algorithm implementing multistage methodology</li><li><code>/SN_data_production.py</code>: Experimental data visualisation and model comparison tools</li><li><code>/input_data/</code>: FEA stress-strain profiles, material properties, and geometry parameters</li><li><code>/results/</code>: S-N curves, crack growth predictions, and validation plots</li></ul>
+<h2>Usage</h2>
+<ol><li><strong>Run fatigue prediction:</strong> Execute <code>shot_long_crack.py</code> to generate fatigue life predictions</li><li><strong>Visualise results:</strong> Run <code>SN_data_production.py</code> for experimental data comparison and plotting</li><li><strong>Customise parameters:</strong> Modify material properties, geometry factors, and loading conditions as needed</li></ol>
+<h2>Applications</h2>
+<ul><li><strong>Offshore industry:</strong> Fatigue life assessment of mooring chains and offshore structures</li><li><strong>Predictive maintenance:</strong> Remaining life estimation for in-service components</li><li><strong>Design optimisation:</strong> Material selection and geometry optimisation for fatigue resistance</li><li><strong>Industry standards:</strong> Data-driven approach for fatigue design criteria development</li></ul>
+<h2>Validation</h2>
+<p>The framework has been validated against:</p>
+<ul><li>Experimental S-N data for R4 mooring chain steel</li><li>Multiple loading conditions and stress ratios</li><li>Various geometric configurations and notch geometries</li></ul>
+<h2>Contributions</h2>
+<p>Contributions to model enhancement, experimental validation, or industrial applications are welcome. Please contact the authors for collaboration opportunities.</p>
+<h2>Citation</h2>
+<p>If this work supports your research, please cite the original paper:</p>
+<p>Fernández de Castro, A., &amp; Yıldırım, H.C. (2025). "A defect-aware fatigue life framework for corroded mooring chains integrating cyclic plasticity and crack growth." International Journal of Fatigue, 109386. <a href="https://doi.org/10.1016/j.ijfatigue.2025.109386">https://doi.org/10.1016/j.ijfatigue.2025.109386</a></p>
+<pre><code>@article{DECASTRO2025109386,
+  title = {A defect-aware fatigue life framework for corroded mooring chains integrating cyclic plasticity and crack growth},
+  journal = {International Journal of Fatigue},
+  pages = {109386},
+  year = {2025},
+  issn = {0142-1123},
+  doi = {https://doi.org/10.1016/j.ijfatigue.2025.109386},
+  url = {https://www.sciencedirect.com/science/article/pii/S0142112325005833},
+  author = {Alejandro Fernández {de Castro} and Halid Can Yıldırım},
+  keywords = {Mooring chains, Fatigue life prediction, Fracture mechanics, Cyclic plasticity, Crack growth, Offshore structures},
+  abstract = {Current design approaches for offshore mooring chains primarily rely on simplified corrosion allowances that may fail to capture the severe fatigue degradation caused by very localised pitting and preferential weld corrosion (PWC). This paper presents a novel, defect-aware fatigue assessment framework that integrates finite element analysis, cyclic plasticity, and fracture mechanics to deliver high-fidelity life predictions for the experimentally tested corroded chains. The methodology explicitly models pitting at the crown and trench-like PWC grooves at the weld-line as geometric stress concentrators. A mechanics-based algorithm, combining strain-life initiation and Paris-law propagation, is applied using local stress–strain fields from dedicated FE models. The framework is validated against a harmonised dataset of full-scale S-N tests from new and corroded Grade R4 chains. Results demonstrate that the critical failure location shifts to the crown under pitting corrosion, and the model accurately predicts the associated life reduction, which may be significantly under-estimated by the current simplified methods. In particular, the predicted fatigue strength for corroded chains was up to a factor of two lower than that suggested by the DNV design curve, highlighting the importance of defect-aware modelling in safety-critical design. This work provides a robust, physics-based tool for the integrity management of critical offshore assets, moving beyond empirical S-N curves.}
+}</code></pre>
+<h2>Data and code</h2>
+<div class="files"><a class="file" href="Requirements.pdf" download><svg class="file-icon" viewBox="0 0 40 42" aria-hidden="true"><path d="M2 6h14l4 5h18v29H2z" fill="currentColor"/></svg><span class="file-name">Requirements.pdf</span><span class="file-meta">PDF · 245 KB</span><span class="file-dl">Download</span></a><a class="file" href="Code%20and%20data.zip" download><svg class="file-icon" viewBox="0 0 40 42" aria-hidden="true"><path d="M2 6h14l4 5h18v29H2z" fill="currentColor"/></svg><span class="file-name">Code and data.zip</span><span class="file-meta">ZIP · 326 KB</span><span class="file-dl">Download</span></a></div>
+<p class="back"><a href="../../../data-and-codes.html">← Back to Data and Codes</a></p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-brand">HighLight</p>
+    <p class="foot-copy">©2025 by HCY.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Physics-Constrained Framework for Fatigue Data Augmentation of Post-Weld Treated Joints: Censored S–N Estimation with an Exploratory Generative Component</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;700&family=Playfair+Display&family=Caudex:wght@400;700&family=Josefin+Sans:wght@300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../index.html">HighLight</a>
+    <nav><ul><li><a href="../../../index.html">About</a></li><li><a href="../../../data-and-codes.html" aria-current=page>Data and Codes</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<article class="post wrap-narrow">
+<h1>A Physics-Constrained Framework for Fatigue Data Augmentation of Post-Weld Treated Joints: Censored S–N Estimation with an Exploratory Generative Component</h1>
+<p class="meta">Halid Can YILDIRIM · Sep 15, 2026 · 5 min read</p>
+<p><em>A physics-constrained framework combining censored maximum-likelihood S–N estimation with an honestly-scoped generative component for fatigue data augmentation of TIG-dressed and HFMI-treated welded joints.</em></p>
+<h2>Overview</h2>
+<p>This repository implements a physics-constrained computational framework for the analysis and augmentation of sparse fatigue databases for post-weld improved welded joints (TIG dressing and HFMI treatment). The methodology combines a unified preprocessing pipeline, a censored maximum-likelihood S–N estimator that retains run-outs as right-censored observations rather than discarding them, and a hard Basquin generation constraint that anchors every synthetic specimen to the S–N manifold. A Bayesian hierarchical pooling model, a Gaussian copula, and a conditional variational autoencoder (CVAE) are included as exploratory components — and are validated, not assumed, as such.</p>
+<p>Unlike most fatigue-augmentation studies, this framework is built to answer a harder question than "can we generate more data?" — namely, does the generated data actually improve anything? Under group-level clustered inference and a structured component-removal ablation, only the physics-based Basquin constraint shows a statistically demonstrated positive effect on characteristic-strength accuracy. The conditional VAE degrades the estimate when that constraint is inactive, the copula contrast is not significant, and leave-one-study-out validation across 23 independent source studies shows no predictive benefit from augmentation at all. Two quantified, non-conservative defects — a 9.8% upward bias in characteristic strength from the generation-band filter, and generated scatter averaging only 0.83 of the experimental value — mean the synthetic data is explicitly restricted to exploratory and distributional analysis. It is not admissible for characteristic-strength or design-curve estimation, for which the censored fits to the experimental data should be used directly.</p>
+<h2>Key Challenges Addressed</h2>
+<ul><li><strong>Data scarcity:</strong> as few as 9–50 specimens per detail–stress-ratio group, well below what unconstrained deep generative models typically need</li><li><strong>Right-censored data:</strong> run-outs discarded by conventional S–N fitting shift characteristic strength by up to 74% when handled incorrectly</li><li><strong>Severe population imbalance:</strong> HFMI populations up to 8.1× larger than TIG for the same joint geometry</li><li><strong>Physical constraint violation:</strong> unconstrained generators (GAN, standard VAE) do not inherently respect the Basquin stress–life relationship</li><li><strong>Honest scope-setting:</strong> distinguishing components with a demonstrated statistical benefit from those retained only as exploratory, and stating explicitly where synthetic data must not be used</li></ul>
+<h2>Key Features</h2>
+<ul><li><strong>Censored Maximum-Likelihood S–N Estimation:</strong> failures contribute a normal density, run-outs contribute a survival term — no run-outs discarded</li><li><strong>Basquin Generation Constraint:</strong> the only component with a demonstrated positive effect on characteristic-strength accuracy (cluster-bootstrap contrast, two-sided p &lt; 0.05)</li><li><strong>Bayesian Hierarchical Pooling:</strong> non-centred parameterisation stabilising S–N slope estimates for groups as small as n = 9</li><li><strong>Gaussian Copula Dependency Modelling:</strong> HFMI–TIG dependence structure, reported with its identifiability limits (7 of 17 detail–stress-ratio cells) made explicit</li><li><strong>Conditional VAE Residual Generator:</strong> learns geometry-specific aleatory scatter conditioned on treatment type, geometry, and stress ratio — retained as exploratory, not as a proven predictive improvement</li><li><strong>Structured Ablation Suite (Studies A–F):</strong> component-removal, physics-constraint-level, latent-dimension, stress-extension, residual-truncation, and hyperparameter sensitivity studies, each isolating one factor at a time</li><li><strong>Explicit Scope Restriction:</strong> synthetic data is validated for exploratory and distributional use only, never for design-curve or characteristic-strength estimation</li></ul>
+<h2>Applications</h2>
+<p>The framework supports diverse applications across multiple domains:</p>
+<h3>Industrial Sectors</h3>
+<ul><li><strong>Structural &amp; Offshore Engineering:</strong> fatigue assessment of TIG-dressed and HFMI-treated welded steel structures</li><li><strong>Bridge &amp; Infrastructure:</strong> life extension analysis for welded steel bridges and industrial structures</li><li><strong>Shipbuilding &amp; Heavy Fabrication:</strong> design curve development for post-weld improved joints</li><li><strong>Automotive &amp; Rail:</strong> fatigue-critical welded component assessment across stress-ratio conditions</li></ul>
+<h3>Research &amp; Development</h3>
+<ul><li><strong>Data Scarcity Research:</strong> a template for physics-constrained augmentation in any small-sample engineering domain</li><li><strong>Generative Model Benchmarking:</strong> head-to-head comparison against WGAN-GP, standard VAE, bootstrap, KDE, and GMM baselines</li><li><strong>Uncertainty Quantification:</strong> Bayesian hierarchical modelling with full MCMC convergence diagnostics</li><li><strong>Methodology Development:</strong> a documented, reproducible case study in when generative augmentation does — and does not — help</li></ul>
+<h3>Education &amp; Benchmarking</h3>
+<ul><li><strong>Teaching Tool:</strong> demonstrating rigorous ablation design and honest reporting of null and negative results</li><li><strong>Benchmark Dataset:</strong> 1,476 specimens (965 HFMI, 511 TIG) across four standardised weld detail types</li><li><strong>Reproducibility Reference:</strong> a verification suite (17 of 18 checks passing, with the one known limitation documented rather than hidden)</li></ul>
+<h2>Validation</h2>
+<p>The framework has been extensively validated against experimental data:</p>
+<ul><li><strong>Dataset Size:</strong> 1,476 specimens after preprocessing (965 HFMI, 511 TIG), of which 1,361 are failures and 115 are censored run-outs</li><li><strong>Materials:</strong> structural and high-strength steels, yield strength 235–960 MPa</li><li><strong>Detail Types:</strong> butt joint, transverse attachment, longitudinal attachment, T-joint</li><li><strong>Loading Conditions:</strong> two stress ratios spanning the IIW-recommended range</li><li><strong>External Validation:</strong> leave-one-study-out across 23 independent source studies</li></ul>
+<h3>Performance Metrics</h3>
+<ul><li><strong>Physics constraint effect:</strong> significant positive characteristic-strength contrast under cluster-bootstrap inference (only significant positive contrast among all components tested)</li><li><strong>Reference-band exceedance:</strong> reduced from 44.6% (unconstrained) to 8.8% with the full physics constraint active, against an experimental reference rate of 8.2%</li><li><strong>Distributional fidelity:</strong> KS criterion met in 19 of 24 groups, Wasserstein criterion in 17 of 24</li><li><strong>Leave-one-study-out RMSE:</strong> 0.4529 (unaugmented) vs. 0.4670 (augmented) — no predictive benefit demonstrated</li><li><strong>Known non-conservative bounds:</strong> +9.8% average upward bias in characteristic strength from the generation-band filter; generated residual scatter averaging 0.83 of experimental scatter</li></ul>
+<h2>Contributions</h2>
+<p>Contributions to model enhancement, experimental validation, or industrial applications are welcome. Please contact the authors for collaboration opportunities.</p>
+<h2>Citation</h2>
+<p>If this work supports your research, please cite the original paper: <a href="https://doi.org/10.1007/s10845-026-02975-4">https://doi.org/10.1007/s10845-026-02975-4</a></p>
+<pre><code>@article{MULKOGLU2026FATIGUEAUG,
+  title = {A physics-constrained framework for fatigue data augmentation of post-weld treated joints: censored S{\textendash}N estimation with an exploratory generative component},
+  journal = {Journal of Intelligent Manufacturing},
+  year = {2026},
+  doi = {https://doi.org/10.1007/s10845-026-02975-4},
+  url = {https://link.springer.com/article/10.1007/s10845-026-02975-4},
+  author = {O{\u{g}}uzhan M{\"u}lko{\u{g}}lu and Melih Kandemir and Halid Can Y{\i}ld{\i}r{\i}m},
+  keywords = {Fatigue strength improvement, TIG dressing, HFMI treatment, Data augmentation, Physics-informed machine learning, Variational Autoencoder, Bayesian analysis, Welded joints},
+  abstract = {The fatigue performance of welded joints has been significantly enhanced through various post-weld improvement techniques, with Tungsten Inert Gas (TIG) dressing and High-Frequency Mechanical Impact (HFMI) treatment emerging as prominent methods. This study presents a physics-constrained computational framework for the analysis and augmentation of sparse fatigue databases. Its validated elements are a unified preprocessing pipeline, a censored maximum-likelihood S{\textendash}N estimator that retains run-outs as right-censored observations, a corrected stress-range extension, and a Basquin generation constraint that anchors every synthetic specimen to the S{\textendash}N manifold. Bayesian hierarchical pooling, a Gaussian copula and a conditional variational autoencoder are included as exploratory components and are reported as such. Under group-level clustered inference the Basquin constraint is the only component with a demonstrated positive effect on characteristic-strength accuracy; the conditional VAE degrades the estimate when that constraint is inactive, the copula contrast is not significant, and the copula is identifiable in only 7 of the 17 detail-stress-ratio cells. Leave-one-study-out validation across 23 independent source studies shows no predictive benefit from augmentation. Two quantified defects bound the scope of the generated data: the generation-band filter biases characteristic strength upward by 9.8% on average, and the generated residual scatter averages 0.83 of the experimental value. Both are non-conservative. The synthetic data is therefore restricted to exploratory and distributional analysis and is not admissible for characteristic-strength or design-curve estimation, for which the censored fits to the experimental data should be used directly.}
+}</code></pre>
+<h2>Basic Usage</h2>
+<pre><code># Install dependencies
+pip install -r requirements.txt
+
+# Place source data files in the data/ directory
+# HFMI_data.xlsx and TIG_data.xlsx
+
+# Run the complete pipeline (preprocessing, S-N fitting,
+# Bayesian correlation, augmentation, ablation studies,
+# and verification)
+bash run_all.sh
+
+# Or run individual modules, e.g.:
+python code/fatigue_preprocessing.py
+python code/fatigue_stats.py
+python code/ablation_study.py
+python code/verify_pipeline.py</code></pre>
+<h2>Data and code</h2>
+<div class="files"><a class="file" href="Data_and_Code.zip" download><svg class="file-icon" viewBox="0 0 40 42" aria-hidden="true"><path d="M2 6h14l4 5h18v29H2z" fill="currentColor"/></svg><span class="file-name">Data_and_Code.zip</span><span class="file-meta">ZIP · 524 KB</span><span class="file-dl">Download</span></a></div>
+<p class="back"><a href="../../../data-and-codes.html">← Back to Data and Codes</a></p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-brand">HighLight</p>
+    <p class="foot-copy">©2025 by HCY.</p>
+  </div>
+</footer>
+</body>
+</html>

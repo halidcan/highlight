@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge-infused Probabilistic Modelling for Decision Support in Metal Additive Manufacturing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;700&family=Playfair+Display&family=Caudex:wght@400;700&family=Josefin+Sans:wght@300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../index.html">HighLight</a>
+    <nav><ul><li><a href="../../../index.html">About</a></li><li><a href="../../../data-and-codes.html" aria-current=page>Data and Codes</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<article class="post wrap-narrow">
+<h1>Knowledge-infused Probabilistic Modelling for Decision Support in Metal Additive Manufacturing</h1>
+<p class="meta">Halid Can YILDIRIM · Dec 27, 2025 · 3 min read</p>
+<p><em>A hybrid Bayesian framework integrating physics-informed yield strength corrections with neural networks for fatigue life prediction of additively manufactured metals.</em></p>
+<h2>Overview</h2>
+<p>This repository implements a novel probabilistic framework for fatigue life prediction in additively manufactured (AM) metals, combining Bayesian Neural Networks with a physics-informed yield strength correction procedure. The methodology addresses critical limitations of conventional deterministic approaches by quantifying both aleatoric (material variability) and epistemic (model uncertainty) uncertainty components, providing statistically rigorous confidence bounds essential for risk-informed design.</p>
+<p>By integrating material-specific yield strength normalisations with mean stress corrections, this framework enables accurate cross-material fatigue life predictions while maintaining physical interpretability. The Bayesian architecture systematically captures the inherent variability in AM processes, offering significant improvements over conventional methods while supporting reliable decision-making for safety-critical applications.</p>
+<h2>Key Challenges Addressed</h2>
+<ul><li><strong>Material heterogeneity:</strong> Process-induced variations in yield strength across different AM alloys (Ti-6Al-4V, AlSi10Mg, 316L, IN718)</li><li><strong>Uncertainty quantification:</strong> Comprehensive modeling of both aleatoric (data-driven) and epistemic (model-driven) uncertainty sources</li><li><strong>Cross-material generalizability:</strong> Framework extensibility across multiple alloy systems with varying fatigue characteristics</li><li><strong>Limited experimental data:</strong> Robust performance on small to moderate-sized datasets typical in fatigue testing</li><li><strong>Load ratio variability:</strong> Accurate predictions across different loading conditions (R = 0.0 to R = -1.0)</li></ul>
+<h2>Key Features</h2>
+<ul><li><strong>Hybrid Bayesian Architecture:</strong> Unified framework combining Bayesian Neural Networks with physics-informed corrections</li><li><strong>Yield Strength Correction:</strong> Novel procedure accounting for process-induced material property variations</li><li><strong>Dual Uncertainty Quantification:</strong> Explicit separation and modeling of aleatoric and epistemic uncertainties</li><li><strong>Four Model Configurations:</strong> Case 1: Deterministic prediction (baseline); Case 2: Aleatoric uncertainty only (data variability); Case 3: Epistemic uncertainty only (model uncertainty); Case 4: Combined aleatoric and epistemic uncertainty (complete probabilistic)</li><li><strong>Physical Consistency:</strong> Integration of SWT mean stress corrections with material-specific yield strength adjustments</li><li><strong>Scalable Implementation:</strong> Efficient training and inference suitable for industrial applications</li></ul>
+<h2>Applications</h2>
+<p>The framework supports diverse applications across multiple domains:</p>
+<h3>Industrial Sectors</h3>
+<ul><li><strong>Aerospace:</strong> Fatigue life prediction for AM aircraft components</li><li><strong>Automotive:</strong> Reliability assessment of additively manufactured automotive parts</li><li><strong>Biomedical:</strong> Design optimization for AM implants and medical devices</li><li><strong>Energy:</strong> Life prediction for AM components in power generation equipment</li></ul>
+<h3>Research &amp; Development</h3>
+<ul><li><strong>Material Development:</strong> Accelerated testing and characterization of new AM alloys</li><li><strong>Process Optimization:</strong> Identifying optimal processing parameters for fatigue resistance</li><li><strong>Digital Twins:</strong> Integration with digital twin systems for in-service life prediction</li><li><strong>Certification Support:</strong> Data-driven approach for AM component qualification</li></ul>
+<h3>Education &amp; Benchmarking</h3>
+<ul><li><strong>Teaching Tool:</strong> Demonstrating probabilistic methods in materials engineering</li><li><strong>Benchmark Dataset:</strong> Standardized framework for comparing fatigue prediction methods</li><li><strong>Methodology Development:</strong> Foundation for extending to other material systems</li></ul>
+<h2>Validation</h2>
+<p>The framework has been extensively validated against experimental data:</p>
+<ul><li><strong>Dataset Size:</strong> 10,501 high-quality fatigue data points across four major AM alloys</li><li><strong>Materials:</strong> Ti-6Al-4V (5,392 points), AlSi10Mg (1,762 points), 316L (1,599 points), IN718 (1,748 points)</li><li><strong>Loading Conditions:</strong> Load ratios from R = 0.0 to fully reversed R = -1.0</li></ul>
+<h3>Performance Metrics</h3>
+<ul><li><strong>RMSE reduction:</strong> 28-42% compared to conventional methods</li><li><strong>R² improvement:</strong> 0.68-0.74 (deterministic) to 0.86-0.88 (combined uncertainty)</li><li><strong>Prediction coverage:</strong> 92% of experimental data within 95% confidence intervals</li></ul>
+<h2>Contributions</h2>
+<p>Contributions to model enhancement, experimental validation, or industrial applications are welcome. Please contact the authors for collaboration opportunities.</p>
+<h2>Citation</h2>
+<p>If this work supports your research, please cite the original paper: <a href="https://doi.org/10.1016/j.knosys.2025.115212">https://doi.org/10.1016/j.knosys.2025.115212</a></p>
+<pre><code>@article{YILDIRIM2025115212,
+  title = {Knowledge-Infused Probabilistic Modelling for Decision Support in Metal Additive Manufacturing},
+  journal = {Knowledge-Based Systems},
+  pages = {115212},
+  year = {2025},
+  issn = {0950-7051},
+  doi = {https://doi.org/10.1016/j.knosys.2025.115212},
+  url = {https://www.sciencedirect.com/science/article/pii/S0950705125022464},
+  author = {Halid Can Yıldırım},
+  keywords = {Additive Manufacturing (AM), Fatigue Life Prediction, Probabilistic Modelling, Bayesian Inference},
+  abstract = {This study presents a probabilistic framework for fatigue life prediction in additively manufactured (AM) metals by integrating Bayesian neural networks with a novel physics-informed yield strength correction. The framework analyses 10,501 fatigue data points across Ti-6Al-4V, AlSi10Mg, 316L, and IN718 alloys under varying loading conditions (from R=0.0 to R=−1), addressing critical limitations of conventional deterministic methods. The yield strength correction accounts for process-induced material variations, while the Bayesian approach quantifies both aleatoric (material variability) and epistemic (model uncertainty) uncertainty components. Results demonstrate significant improvements over conventional predictions, with fatigue strength corrections up to 7 ×  at 2 million cycles. The hybrid methodology reduces prediction errors by 28-42% while providing statistically rigorous confidence bounds that capture 92% of experimental data within 95% prediction intervals. This integrated approach enables more reliable AM component design through its combination of physical interpretability and comprehensive uncertainty quantification, offering particular value for safety-critical applications where traditional methods prove overly conservative.}
+}</code></pre>
+<h2>Basic Usage</h2>
+<pre><code># Install dependencies
+pip install -r requirements.txt
+
+# Update configuration paths in Main_script.py
+# Set file_path to your Excel data file
+# Set base_output_directory for results
+
+# Run complete framework
+python main_script.py</code></pre>
+<h2>Data and code</h2>
+<div class="files"><a class="file" href="Read_me.pdf" download><svg class="file-icon" viewBox="0 0 40 42" aria-hidden="true"><path d="M2 6h14l4 5h18v29H2z" fill="currentColor"/></svg><span class="file-name">Read_me.pdf</span><span class="file-meta">PDF · 173 KB</span><span class="file-dl">Download</span></a><a class="file" href="Code%20and%20data%20am.zip" download><svg class="file-icon" viewBox="0 0 40 42" aria-hidden="true"><path d="M2 6h14l4 5h18v29H2z" fill="currentColor"/></svg><span class="file-name">Code and data am.zip</span><span class="file-meta">ZIP · 2.5 MB</span><span class="file-dl">Download</span></a></div>
+<p class="back"><a href="../../../data-and-codes.html">← Back to Data and Codes</a></p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-brand">HighLight</p>
+    <p class="foot-copy">©2025 by HCY.</p>
+  </div>
+</footer>
+</body>
+</html>

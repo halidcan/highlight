@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting Fast Crack Propagation in Welded Steel Plates Using Machine Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;700&family=Playfair+Display&family=Caudex:wght@400;700&family=Josefin+Sans:wght@300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../index.html">HighLight</a>
+    <nav><ul><li><a href="../../../index.html">About</a></li><li><a href="../../../data-and-codes.html" aria-current=page>Data and Codes</a></li></ul></nav>
+  </div>
+</header>
+<main>
+<article class="post wrap-narrow">
+<h1>Predicting Fast Crack Propagation in Welded Steel Plates Using Machine Learning</h1>
+<p class="meta">Halid Can YILDIRIM · Aug 8, 2025 · 2 min read</p>
+<p><em>A hybrid computational framework integrating finite element analysis and recurrent neural networks for fracture prediction.</em></p>
+<h2>Overview</h2>
+<p>This repository presents an innovative framework combining Finite Element Analysis (FEA) and Recurrent Neural Networks (RNNs) to predict fast crack propagation in welded steel plates with random flaws. The methodology addresses material inhomogeneity, residual stresses, and mixed-mode loading conditions, offering a data-driven approach to enhance structural integrity assessments.</p>
+<p>By leveraging Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU) models, this framework achieves high-accuracy predictions of stress redistribution and crack growth, outperforming traditional analytical methods. The integration of SHAP analysis further quantifies the influence of key parameters, supporting predictive maintenance and weld design optimisation.</p>
+<h2>Key Challenges Addressed</h2>
+<ul><li><strong>Material variability:</strong> Random flaws and residual stresses in welded joints complicate crack path prediction.</li><li><strong>Computational cost:</strong> High-fidelity FEA simulations are resource-intensive; machine learning reduces runtime by 40%.</li><li><strong>Mixed-mode loading:</strong> Traditional models struggle with complex stress interactions; RNNs capture dynamic crack behaviour.</li></ul>
+<h2>Key Features</h2>
+<ul><li><strong>Hybrid Physics-Informed ML:</strong> Combines FEA with LSTM/GRU networks for accurate, efficient predictions.</li><li><strong>SHAP-Driven Interpretability:</strong> Quantifies feature importance (e.g., displacements account for 75% of stress variance).</li><li><strong>Residual Stress Integration:</strong> Incorporates neutron diffraction data to improve crack path accuracy in heat-affected zones.</li><li><strong>Scalable Dataset:</strong> Includes 30,000 simulated crack scenarios for benchmarking.</li></ul>
+<p>The welded joint consists of four distinct material layers or zones:</p>
+<ul><li><strong>Base Material (Parent Material):</strong> The original steel plates being joined through welding.</li><li><strong>Weld Material:</strong> This layer consists of the weld metal, which has been melted and subsequently solidified during the welding process.</li><li><strong>Heat-Affected Zone (HAZ):</strong> This area is not melted during welding but undergoes changes in microstructure and properties due to the thermal effects of the welding process.</li><li><strong>High-Frequency Mechanical Impact (HFMI) Material:</strong> This layer represents the enhanced material properties resulting from HFMI treatment.</li></ul>
+<h2>Repository Structure</h2>
+<ul><li><code>/data/</code>: FEA simulation results, experimental crack propagation data, and residual stress measurements.</li><li><code>/models/</code>: Pretrained LSTM/GRU architectures and SHAP analysis scripts.</li><li><code>/results/</code>: Performance metrics, stress-field predictions, and comparative analyses.</li></ul>
+<h2>Usage</h2>
+<ol><li>Preprocess FEA data using scripts in <code>/data/</code>.</li><li>Train/evaluate RNN models from <code>/models/</code> for crack growth prediction.</li><li>Interpret results via SHAP analysis and visualise stress/displacement fields.</li></ol>
+<h2>Applications</h2>
+<ul><li><strong>Predictive maintenance:</strong> Early detection of critical cracks in offshore/platform welds.</li><li><strong>Weld design optimisation:</strong> Evaluate flaw tolerance during structural planning.</li><li><strong>Industrial standards:</strong> Data-driven acceptance criteria for weld flaws.</li></ul>
+<h2>Contributions</h2>
+<p>Contributions to model optimisation, experimental validation, or industrial case studies are welcome. Contact for collaboration.</p>
+<h2>Citation</h2>
+<p>If this work supports your research, please cite the original paper:</p>
+<p>Yıldırım, H.C. (2025). "Predicting Fast Crack Propagation in Welded Steel Plates with Random Flaws Using Recurrent Neural Networks." Advanced Engineering Informatics. <a href="https://doi.org/10.1016/j.aei.2025.103671">https://doi.org/10.1016/j.aei.2025.103671</a></p>
+<pre><code>@article{YILDIRIM2025103671,
+  title = {Predicting fast crack propagation in welded steel plates with random flaws using Recurrent Neural Networks},
+  journal = {Advanced Engineering Informatics},
+  volume = {68},
+  pages = {103671},
+  year = {2025},
+  issn = {1474-0346},
+  doi = {https://doi.org/10.1016/j.aei.2025.103671},
+  url = {https://www.sciencedirect.com/science/article/pii/S1474034625005646},
+  author = {Halid Can Yıldırım},
+  keywords = {Crack propagation, Welded steel plates, Weld improvement, Neutron diffraction, Finite element analysis (FEA), Recurrent neural networks (RNN)}
+}</code></pre>
+<h2>Data and code</h2>
+<div class="files"><a class="file" href="Code%20and%20Example%20Data.zip" download><svg class="file-icon" viewBox="0 0 40 42" aria-hidden="true"><path d="M2 6h14l4 5h18v29H2z" fill="currentColor"/></svg><span class="file-name">Code and Example Data.zip</span><span class="file-meta">ZIP · 4.0 MB</span><span class="file-dl">Download</span></a></div>
+<p class="back"><a href="../../../data-and-codes.html">← Back to Data and Codes</a></p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-brand">HighLight</p>
+    <p class="foot-copy">©2025 by HCY.</p>
+  </div>
+</footer>
+</body>
+</html>
